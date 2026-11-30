@@ -1,6 +1,12 @@
 ## Public Releases
 
-**QuickChat (Current, 26 November 2026)**:
+**QuickChat (Current, 30 November 2026)**:
+- Improved crash handler safety.
+- Replaced random with secrets in key generator.
+- Restored SecureZeroMemory in XorObf.
+- Replaced PowerShell with CertUtil for calculating hash.
+
+**QuickChat (26 November 2026)**:
 - Updated readme.
 - Replaced removing with renaming when building with /pack.
 
