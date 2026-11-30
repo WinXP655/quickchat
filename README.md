@@ -63,7 +63,6 @@ If you need just the base - a minimal chat framework to build your own project -
 - **MinGW** compiler
 - **Python** (any version)
 - **Windows** (7/10/11 recommended for build tools)
-- **PowerShell**
 
 ### Included tools
 - `7z.exe` - packaging.
