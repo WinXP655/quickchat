@@ -1,10 +1,10 @@
-import random
+import secrets
 import sys
 
 KEY_LEN = 32
 
 def generate_key(length=KEY_LEN):
-    return [random.randint(0x00, 0xFF) for _ in range(length)]
+    return [secrets.randbelow(256) for _ in range(length)]
 
 def write_key_file(filename="key.h", key=None):
     if key is None:

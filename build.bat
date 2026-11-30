@@ -160,10 +160,10 @@ if %PACK%==1 (
 	if errorlevel 1 goto :build_failed
 
 	echo [OK] Package created: QuickChat.zip
-	powershell -NoProfile -Command "Get-FileHash -Algorithm SHA256 .\QuickChat.zip"
+	certutil -hashfile QuickChat.zip SHA256
 ) else (
 	echo [INFO] Skipping pack ^(use build /pack to create archive^)
-	powershell -NoProfile -Command "Get-FileHash -Algorithm SHA256 .\QuickChat.exe"
+	certutil -hashfile QuickChat.exe SHA256
 )
 
 :end

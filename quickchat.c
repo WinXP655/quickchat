@@ -243,23 +243,26 @@ LONG WINAPI CrashHandler(EXCEPTION_POINTERS* ExceptionInfo) {
 
 	if (hCrashLog != INVALID_HANDLE_VALUE) {
 		time_t current = time(NULL);
-		struct tm* time_info = localtime(&current);
-		char timestamp[32];
-		strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", time_info);
+		struct tm time_info;
+		char timestamp[32] = "Unknown time";
 
-		wchar_t wbuffer[128];
-		swprintf(wbuffer, sizeof(wbuffer) / sizeof(wchar_t),
+		if (localtime_s(&time_info, &current) == 0) {
+			strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", &time_info);
+		}
+
+		wchar_t buffer[128];
+		int len = swprintf(buffer, sizeof(buffer) / sizeof(wchar_t),
 			L"--- Crash Report ---\r\n"
 			L"Time: %hs\r\n"
 			L"Error code: 0x%08lX\r\n"
 			L"Address: %p\r\n",
 			timestamp, code, address);
 
-		char ansi_buffer[256];
-		int len = WideCharToMultiByte(CP_UTF8, 0, wbuffer, -1, ansi_buffer, sizeof(ansi_buffer), NULL, NULL);
+		if (len > 0 && len < (int)sizeof(buffer)) {
+			DWORD bytes_written;
+			WriteFile(hCrashLog, buffer, len, &bytes_written, NULL);
+		}
 
-		DWORD bytes_written;
-		WriteFile(hCrashLog, ansi_buffer, len - 1, &bytes_written, NULL);
 		CloseHandle(hCrashLog);
 	}
 
@@ -545,8 +548,7 @@ void XorObf(unsigned char *data, int len) {
 
 	for (int i = 0; i < len; i++) data[i] ^= k[i % KEY_LEN];
 
-	memset(k, 0, KEY_LEN);
-	__asm__ __volatile__("" ::: "memory");
+	SecureZeroMemory(k, KEY_LEN);
 }
 
 // ======= 10. UI Proxy =======
