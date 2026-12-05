@@ -43,6 +43,7 @@ if __name__ == "__main__":
 
     if error is not None:
         print(error)
+        sys.exit(1)
 
     write_key_file("key.h", key_bytes)
     print("Done.")

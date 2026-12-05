@@ -18,6 +18,12 @@ if /i "%1"=="/minbuild" set MINBUILD=1
 if /i "%1"=="/clean" set CLEAN=1
 if /i "%1"=="/help" set HELP=1
 if /i "%1"=="/nocleankey" set NOCLEANKEY=1
+
+if /i not "%1"=="/rekey" if /i not "%1"=="/pack" if /i not "%1"=="/minbuild" if /i not "%1"=="/clean" if /i not "%1"=="/help" if /i not "%1"=="/nocleankey" (
+    echo [ERROR] Unknown option: %1.
+    exit /b 1
+)
+
 shift
 goto :parse_args
 :done_parse
@@ -145,10 +151,6 @@ echo [OK] Resources compiled
 
 echo Compiling QuickChat...
 %CC% quickchat.c servconn.o resources.o about.o start.o compinfo.o hostinfo.o -o quickchat.exe %ARCH_FLAGS% %COMMON_LIBS% %COMMON_WARN% %CFLAGS_FULL% || goto :build_failed
-if %errorlevel% neq 0 (
-	echo [ERROR] Build failed
-	exit /b 1
-)
 echo [OK] Build successful: quickchat.exe
 
 if %PACK%==1 (
@@ -164,13 +166,19 @@ if %PACK%==1 (
 ) else (
 	echo [INFO] Skipping pack ^(use build /pack to create archive^)
 	certutil -hashfile QuickChat.exe SHA256
+	goto :build_success
 )
-
-:end
-endlocal
-exit /b 0
 
 :build_failed
 echo [ERROR] Build failed
 endlocal
 exit /b 1
+
+:build_success
+echo [OK] Build successful
+endlocal
+exit /b 0
+
+:end
+endlocal
+exit /b 0

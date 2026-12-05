@@ -1188,16 +1188,16 @@ void CreateAppControls(HWND hWnd) {
 	hMsgDisplay = CreateWindowW(L"EDIT", L"", 
 		WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP | WS_VSCROLL | 
 		ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL,
-		0, 0, 594, 275, hWnd, (HMENU)ID_MSG_DISPLAY, NULL, NULL);
+		0, 0, 584, 290, hWnd, (HMENU)ID_MSG_DISPLAY, NULL, NULL);
 
 	hEdit = CreateWindowW(L"EDIT", L"", 
 		WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP | WS_VSCROLL | 
 		ES_MULTILINE | ES_WANTRETURN | ES_NOHIDESEL,
-		0, 278, 510, 46, hWnd, (HMENU)ID_EDIT, NULL, NULL);
+		0, 290, 499, 46, hWnd, (HMENU)ID_EDIT, NULL, NULL);
 
 	hSendBtn = CreateWindowW(L"BUTTON", L"Send", 
 		WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_PUSHBUTTON,
-		510, 278, 85, 46, hWnd, (HMENU)ID_SEND, NULL, NULL);
+		499, 290, 85, 46, hWnd, (HMENU)ID_SEND, NULL, NULL);
 
 	SetWindowPos(hWnd, always_on_top ? HWND_TOPMOST : HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE);
 
@@ -1328,7 +1328,15 @@ LRESULT CALLBACK EditProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
 			return 0;
 		}
 
-		if (wParam == VK_TAB || wParam == VK_RETURN) {
+		//  || wParam == VK_RETURN
+		if (wParam == VK_TAB) {
+			return 0;
+		}
+
+		if (wParam == VK_RETURN) {
+			if (hWnd == hEdit && (GetKeyState(VK_SHIFT) & 0x8000)) {
+				return CallWindowProcW(oldProc, hWnd, uMsg, wParam, lParam);
+			}
 			return 0;
 		}
 	}

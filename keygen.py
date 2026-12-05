@@ -1,5 +1,6 @@
 import secrets
 import sys
+import os
 
 KEY_LEN = 32
 
@@ -29,6 +30,13 @@ if __name__ == "__main__":
             length = int(sys.argv[1])
         except ValueError:
             print("Invalid length, using default 32.")
+
+    if os.path.exists("key.h"):
+        if not os.path.exists("key.h_bak"):
+            os.rename("key.h", "key.h_bak")
+        else:
+            print("[ERROR] Backup key.h_bak already exists.")
+            sys.exit(1)
 
     print(f"Key length: {length}")
     key = generate_key(length)
