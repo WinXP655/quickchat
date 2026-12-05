@@ -1,6 +1,17 @@
 ## Public Releases
 
-**QuickChat (Current, 30 November 2026)**:
+**QuickChat (Current, 5 December 2026)**:
+- Fixed metrics in CreateAppControls to fit new window size and metrics.
+- Fixed Shift+Enter was falsely suppresed, not allowing to insert new line.
+- Fixed not exiting on error in keygen_fixed.
+- Added backupping old key in keygen.
+- Changed XOR key.
+
+Build script updates:
+- Removed unused error handling code.
+- Added check for unknown args.
+
+**QuickChat (30 November 2026)**:
 - Improved crash handler safety.
 - Replaced random with secrets in key generator.
 - Restored SecureZeroMemory in XorObf.
