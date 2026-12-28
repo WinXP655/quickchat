@@ -1,0 +1,25 @@
+# Compiled files
+QuickChat.zip
+QuickChat_*.zip
+quickchat.exe
+quickchat_minbuild.exe
+quickchat_debug.exe
+
+# Build artifacts
+about.o
+compinfo.o
+hostinfo.o
+resources.o
+servconn.o
+start.o
+
+# XOR Key
+key.h
+
+# Saved chats and crash logs
+Chat-*.txt
+chatlog.txt
+crashlog.txt
+
+# QuickChat settings
+quickchat.ini
