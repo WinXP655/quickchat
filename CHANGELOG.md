@@ -1,6 +1,39 @@
 ## Public Releases
 
-**QuickChat (Current, 5 December 2026)**:
+**QuickChat (Current, 28 December 2026)**:
+COMPATIBILITY WARNING: Previous QuickChat versions are incompatible with this release when connecting to its host.
+Both peers must use the same protocol version to establish a connection.
+- Removed unneeded IsValidTargetIP function.
+- Fixed overflow in remote_name inside StartClient.
+- Added UTF-8 conversion in CrashHandler.
+- Added checking for write result when saving settings.
+- Added Esc shortcut to clear message input.
+- Made settings file global (last IP, XOR, logging, window size, window pos) instead UI-only.
+- Added keyboard shortcuts to readme.
+- Optimized memory allocation when handling drag-and-drop.
+- Added check of WriteFile when writing crash log.
+- Improved connection dialog structure and command handling.
+- Reduced the maximum handshake length from 160 to 128 chars.
+- Restored ping protocol command.
+- Separated codebase to modules.
+- Added debug module.
+- Reworked and cleaned up README and DOCS for consistency, readability and better structure.
+- Separated Leave Chat and Exit QuickChat.
+- Added packet framing.
+- Added check for partial write in LogMessage.
+- Added dynamic length calculation for protocol errors.
+- Changed XOR key.
+
+Build script updates:
+- Unified error handling.
+- Separated full clean and build clean.
+- Added confirmation before compiling with artifacts present.
+- Hash calculation and pack is skipped for Debug build.
+- Cleaned up gitignore.
+- Removed the /nocleankey argument; key.h is now preserved during cleanup.
+- Package files now created in separate directory "_package".
+
+**QuickChat (5 December 2026)**:
 - Fixed metrics in CreateAppControls to fit new window size and metrics.
 - Fixed Shift+Enter was falsely suppresed, not allowing to insert new line.
 - Fixed not exiting on error in keygen_fixed.
