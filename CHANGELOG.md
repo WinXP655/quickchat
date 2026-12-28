@@ -1,7 +1,7 @@
 ## Public Releases
 
-**QuickChat (Current, 28 December 2026)**:
-COMPATIBILITY WARNING: Previous QuickChat versions are incompatible with this release when connecting to its host.
+**QuickChat (Current, 28 December 2026)**:\
+COMPATIBILITY WARNING: Previous QuickChat versions are incompatible with this release when connecting to its host.\
 Both peers must use the same protocol version to establish a connection.
 - Removed unneeded IsValidTargetIP function.
 - Fixed overflow in remote_name inside StartClient.
